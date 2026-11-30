@@ -99,17 +99,37 @@ const clearInquiriesBtn = document.querySelector("#clear-inquiries-btn");
 const inquiryList = document.querySelector("#inquiry-list");
 const inquiryCount = document.querySelector("#inquiry-count");
 
+const inquirySearch = document.querySelector("#inquiry-search");
+
 function renderInquiries() {
   if (!inquiryList || !inquiryCount) return;
-  const items = getInquiries();
-  inquiryCount.textContent = items.length;
+  const allItems = getInquiries();
+  const query = inquirySearch ? inquirySearch.value.trim().toLowerCase() : "";
 
-  if (items.length === 0) {
+  const filteredItems = query
+    ? allItems.filter((item) =>
+        `${item.name} ${item.email} ${item.matter} ${item.message} ${item.date}`
+          .toLowerCase()
+          .includes(query)
+      )
+    : allItems;
+
+  inquiryCount.textContent =
+    query && filteredItems.length !== allItems.length
+      ? `${filteredItems.length} of ${allItems.length}`
+      : String(allItems.length);
+
+  if (allItems.length === 0) {
     inquiryList.innerHTML = "<p>No client inquiries submitted yet.</p>";
     return;
   }
 
-  inquiryList.innerHTML = items
+  if (filteredItems.length === 0) {
+    inquiryList.innerHTML = "<p>No matching inquiries found.</p>";
+    return;
+  }
+
+  inquiryList.innerHTML = filteredItems
     .map(
       (item) => `
       <div class="inquiry-item">
@@ -165,6 +185,7 @@ if (adminLoginForm) {
       adminLoginError.hidden = true;
       adminLoginForm.reset();
       updateAdminView();
+
     } else {
       adminLoginError.hidden = false;
       adminLoginError.textContent = "Invalid administrator username or password.";
@@ -172,7 +193,9 @@ if (adminLoginForm) {
   });
 }
 }
-
+if (inquirySearch) {
+  inquirySearch.addEventListener("input", renderInquiries);
+}
 if (adminLogoutBtn) {
   adminLogoutBtn.addEventListener("click", () => {
     localStorage.removeItem(STORAGE_KEY_ADMIN);

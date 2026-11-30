@@ -290,6 +290,8 @@
       <p><strong>Lumina &amp; Lumina Advocates</strong> &bull; 397 Independence Avenue, Woodlands, Lusaka, Zambia &bull; www.lumina-legal.com</p>
       <p class="footer-disciplines">Specialist Counsel in Public Law | Constitutional Law | International Law | Human Rights | Environmental &amp; Energy Law | Property | Family Law</p>
     </div>
+    </footer>
+
     <!-- Admin Portal (Hidden until opened or logged in) -->
     <section id="admin-panel" class="section admin-section" hidden>
       <div class="container">
@@ -314,8 +316,24 @@
           <p id="admin-login-error" class="admin-error" hidden></p>
         </form>
 
-        <!-- Logged-In Dashboard -->
+        
+          <!-- Logged-In Dashboard -->
         <div id="admin-dashboard" class="card admin-dashboard" hidden>
+          <div class="dashboard-topbar">
+            <h3>Submitted Client Inquiries (<span id="inquiry-count">0</span>)</h3>
+            <div class="dashboard-actions">
+              <button type="button" id="clear-inquiries-btn" class="btn-outline">Clear All</button>
+              <button type="button" id="admin-logout-btn" class="btn-primary">Log Out</button>
+            </div>
+          </div>
+          <div class="inquiry-search-row">
+            <label for="inquiry-search" class="sr-only">Search inquiries</label>
+            <input
+              id="inquiry-search"
+              type="search"
+              placeholder="Search by client name, email, matter, or keyword..."
+            />
+         
           <div class="dashboard-topbar">
             <h3>Submitted Client Inquiries (<span id="inquiry-count">0</span>)</h3>
             <div class="dashboard-actions">
@@ -335,16 +353,7 @@
       <p class="footer-disciplines">Specialist Counsel in Public Law | Constitutional Law | International Law | Human Rights | Environmental &amp; Energy Law | Property | Family Law &bull; <a href="#admin-panel" id="open-admin-link">Admin</a></p>
     </div>
   </footer>
-  </footer>
-  <footer class="site-footer">
-    <div class="container">
-      <p><strong>Lumina &amp; Lumina Advocates</strong> &bull; 397 Independence Avenue, Woodlands, Lusaka, Zambia &bull; www.lumina-legal.com</p>
-      <p class="footer-disciplines">Specialist Counsel in Public Law | Constitutional Law | International Law | Human Rights | Environmental &amp; Energy Law | Property | Family Law</p>
-    </div>
-  </footer>
-
+ 
   <script src="script.js"></script>
-</body>
-</html>
 </body>
 </html>

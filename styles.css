@@ -515,3 +515,15 @@ h1, h2, h3, .brand, .nav-links, .btn-primary, .btn-secondary, .btn-outline, labe
   font-size: 0.9rem;
   color: var(--muted);
 }
+.inquiry-search-row {
+  margin-bottom: 1rem;
+}
+
+.inquiry-search-row input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--bg);
+}

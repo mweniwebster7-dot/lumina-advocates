@@ -527,3 +527,7 @@ h1, h2, h3, .brand, .nav-links, .btn-primary, .btn-secondary, .btn-outline, labe
   font: inherit;
   background: var(--bg);
 }
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+}
